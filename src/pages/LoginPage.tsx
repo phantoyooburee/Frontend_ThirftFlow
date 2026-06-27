@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, Typography, InputAdornment, IconButton, Link, Box } from '@mui/material';
+import { Card, CardContent, Typography, InputAdornment, IconButton, Link } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { setCredentials, logout } from '../store/slices/authSlice';
+import { useAppDispatch } from '../store/hooks';
+import { setCredentials } from '../store/slices/authSlice';
 import { CustomButton, CustomTextField } from '../components';
 import { ROUTE_PATH, API_PATH } from '../constant';
 import api from '../services/api';
@@ -13,7 +13,6 @@ import type { LoginRequest, AuthResponse, ResultListReply } from '../types/auth'
 export const LoginPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isAuthenticated, user } = useAppSelector((state) => state.auth);
 
   const [loginId, setLoginId] = useState(''); // Email/Username
   const [password, setPassword] = useState('');
@@ -128,9 +127,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const handleLogout = () => {
-    dispatch(logout());
-  };
 
   return (
     // พื้นหลัง 
