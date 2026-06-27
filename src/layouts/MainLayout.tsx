@@ -43,7 +43,7 @@ export const MainLayout: React.FC = () => {
         {/* Toolbar เพื่อดันเนื้อหาลงมาไม่ให้ถูก TopNavbar ทับ */}
         <Toolbar className="h-16" />
         
-        {/* แสดงผลหน้าเพจต่างๆ ที่เรียกผ่าน react-router-dom */}
+        {/* แสดงผลหน้าเพจต่าง ที่เรียกผ่าน react-router-dom */}
         <Box className="p-4 sm:p-6 md:p-8 flex-1 overflow-auto">
           <Outlet />
         </Box>
