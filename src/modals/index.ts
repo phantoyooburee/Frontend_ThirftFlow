@@ -1,1 +1,16 @@
 export * from './InviteEmployeeModal';
+export { default as CheckoutModal } from './CheckoutModal';
+export { default as ReceiptModal } from './ReceiptModal';
+export * from './ReceiptModal';
+export * from './PinVerificationModal';
+export * from './RefundSummaryModal';
+export * from './PromotionFormModal';
+export * from './OrderDetailModal';
+export * from './ChangePasswordModal';
+export * from './ChangePinModal';
+export * from './ResetPinWithPasswordModal';
+export * from './ForceResetPinModal';
+export * from './OpenShiftModal';
+export * from './CloseShiftModal';
+export * from './BranchFormModal';
+export * from './WebcamCaptureModal';
