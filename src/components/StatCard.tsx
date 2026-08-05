@@ -17,10 +17,10 @@ export interface StatCardProps {
   className?: string;
 }
 
-export const StatCard: React.FC<StatCardProps> = ({ 
-  title, 
-  value, 
-  icon, 
+export const StatCard: React.FC<StatCardProps> = ({
+  title,
+  value,
+  icon,
   iconColorClass = 'text-primary',
   iconBgClass = 'bg-primary/10',
   className = ''
@@ -37,7 +37,6 @@ export const StatCard: React.FC<StatCardProps> = ({
               {value}
             </Typography>
           </div>
-          {/* วงกลมรองรับ Icon  */}
           <div className={`w-12 h-12 rounded-full flex items-center justify-center ${iconBgClass} ${iconColorClass}`}>
             {icon}
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Box } from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Stack } from '@mui/material';
 
 export interface CustomModalProps {
   open: boolean;
@@ -25,9 +25,9 @@ export const CustomModal: React.FC<CustomModalProps> = ({
   const innerContent = (
     <>
       <DialogContent dividers>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '24px', pt: 1, pb: 1 }}>
+        <Stack spacing={3} sx={{ pt: 1, pb: 1 }}>
           {children}
-        </Box>
+        </Stack>
       </DialogContent>
       {actions && (
         <DialogActions className="p-4 border-t border-slate-100">
@@ -39,12 +39,12 @@ export const CustomModal: React.FC<CustomModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth={fullWidth} maxWidth={maxWidth}>
-      <DialogTitle className="font-bold text-slate-800 border-b border-slate-100 pb-4">
+      <DialogTitle sx={{ p: { xs: 2, sm: 2.5 }, pb: 2, bgcolor: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
         {title}
       </DialogTitle>
       
       {onSubmit ? (
-        <form onSubmit={onSubmit} className="flex flex-col">
+        <form onSubmit={onSubmit} className="flex flex-col" noValidate>
           {innerContent}
         </form>
       ) : (
