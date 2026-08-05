@@ -11,6 +11,7 @@ export interface UserState {
   name: string;
   role: string;
   isFirstLogin: boolean;
+  branchId?: number;
 }
 
 interface AuthState {

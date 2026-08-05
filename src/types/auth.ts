@@ -31,6 +31,7 @@ export interface AuthResponse {
   roleName?: string;
   isFirstLogin: boolean;
   token?: string;
+  branchId?: number;
 }
 
 export interface ForgotPasswordRequest {
@@ -41,6 +42,38 @@ export interface ResetPasswordRequest {
   token?: string;
   password?: string;
   confirmPassword?: string;
+}
+
+export interface EmployeeUpdateRequest {
+  firstName?: string;
+  lastName?: string;
+}
+
+export interface ChangePasswordRequest {
+  oldPassword?: string;
+  newPassword?: string;
+  confirmNewPassword?: string;
+}
+
+export interface ChagePinRequest {
+  oldPin?: string;
+  newPin?: string;
+  confirmNewPin?: string;
+}
+
+export interface ResetPinWithPasswordRequest {
+  password?: string;
+  newPin?: string;
+  confirmNewPin?: string;
+}
+
+export interface AdminForceResetPinRequest {
+  newPin?: string;
+  confirmNewPin?: string;
+}
+
+export interface ChangeRoleRequest {
+  newRoleId: number;
 }
 
 // Wrapper สำหรับ Response จาก Backend
@@ -55,4 +88,13 @@ export interface ResultListReply<T> {
   result: ResultModel;
   data: T;
   status: number | null;
+}
+
+export interface EmployeeSummaryDto {
+  id: number;
+  firstName: string;
+  lastName: string;
+  roleName: string;
+  email: string;
+  isActive: boolean;
 }
