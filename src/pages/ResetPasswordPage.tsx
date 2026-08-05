@@ -6,9 +6,9 @@ import {
   Typography,
   Link,
   Alert,
-  Collapse,
   InputAdornment,
   IconButton,
+  Snackbar,
 } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
@@ -27,7 +27,7 @@ export const ResetPasswordPage: React.FC = () => {
   const [hasToken, setHasToken] = useState<boolean | null>(null); // null = ยังไม่ได้เช็ค
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [serverError, setServerError] = useState('');
+  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({ open: false, message: '', severity: 'error' });
 
   // Visibility
   const [showPassword, setShowPassword] = useState(false);
@@ -90,7 +90,6 @@ export const ResetPasswordPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setServerError('');
 
     if (!validateForm()) return;
 
@@ -109,7 +108,8 @@ export const ResetPasswordPage: React.FC = () => {
         typeof rawData === 'string'
           ? rawData
           : rawData?.errorDesc || rawData?.errorDescription || error.response?.data?.message || 'Something went wrong. Please try again.';
-      setServerError(serverMsg);
+      setErrors({ password: serverMsg, confirmPassword: serverMsg });
+      setSnackbar({ open: true, message: serverMsg, severity: 'error' });
     } finally {
       setIsSubmitting(false);
     }
@@ -123,9 +123,7 @@ export const ResetPasswordPage: React.FC = () => {
 
           {/* Header */}
           <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-primary text-secondary flex items-center justify-center rounded-2xl shadow-md font-bold text-3xl mb-4">
-              TF
-            </div>
+            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">
               Reset Password
             </Typography>
@@ -185,13 +183,6 @@ export const ResetPasswordPage: React.FC = () => {
           {/* กรณีมี Token และยังไม่ Success  */}
           {hasToken === true && !isSuccess && (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-
-              {/* Server Error Alert */}
-              <Collapse in={!!serverError}>
-                <Alert severity="error" className="rounded-xl" onClose={() => setServerError('')}>
-                  {serverError}
-                </Alert>
-              </Collapse>
 
               {/* New Password */}
               <CustomTextField
@@ -265,6 +256,18 @@ export const ResetPasswordPage: React.FC = () => {
 
         </CardContent>
       </Card>
+
+      {/* Bottom-Right Snackbar */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Alert onClose={() => setSnackbar({ ...snackbar, open: false })} severity={snackbar.severity} variant="filled" sx={{ width: '100%', borderRadius: 2.5, boxShadow: 4, fontWeight: 'bold' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 };

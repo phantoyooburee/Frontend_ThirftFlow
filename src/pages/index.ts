@@ -4,3 +4,8 @@ export * from './RegisterPage';
 export * from './ForgotPasswordPage';
 export * from './ResetPasswordPage';
 export * from './SettingsPage';
+export * from './InventoryPage';
+export { default as POSPage } from './POSPage';
+export { default as RefundsPage } from './RefundsPage';
+export { default as PromotionsPage } from './PromotionsPage';
+export * from './logs/AuditLogsPage';

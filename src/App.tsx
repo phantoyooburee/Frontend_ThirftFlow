@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './layouts';
 import { ROUTE_PATH } from './constant';
-import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage/*, InventoryPage, POSPage, RefundsPage, PromotionsPage, AuditLogsPage*/ } from './pages';
+import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage, InventoryPage, POSPage, RefundsPage, PromotionsPage, AuditLogsPage } from './pages';
 import { useAppSelector, useAppDispatch } from './store/hooks';
 import { fetchUserProfile } from './store/slices/authSlice';
 import { CircularProgress, Box } from '@mui/material';
@@ -17,11 +17,9 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
-// Component สำหรับดัก Route หน้า Login (ถ้าล็อกอินแล้วไม่ควรเข้ามาหน้านี้ได้อีก)
 const PublicOnlyRoute = ({ children }: { children: React.ReactNode }) => {
   const { isAuthenticated } = useAppSelector((state) => state.auth);
   if (isAuthenticated) {
-    // ถ้าล็อกอินอยู่แล้ว ดันเผลอกดมาหน้า Login ให้เด้งกลับไป Dashboard
     return <Navigate to={ROUTE_PATH.DASHBOARD} replace />;
   }
   return <>{children}</>;
@@ -32,7 +30,6 @@ function App() {
   const { isAuthenticated, user, loading } = useAppSelector((state) => state.auth);
 
   React.useEffect(() => {
-    // ถ้าระบบบอกว่า "ล็อกอินอยู่" (มี Token) แต่ "ข้อมูล User หายไป"
     // ให้สั่งยิง API ไปดึงข้อมูล Profile ล่าสุดกลับมา
     if (isAuthenticated && !user) {
       dispatch(fetchUserProfile());
@@ -97,7 +94,7 @@ function App() {
 
           <Route path={ROUTE_PATH.DASHBOARD} element={<Dashboard />} />
 
-          {/*<Route path={ROUTE_PATH.POS} element={<POSPage />} />
+          <Route path={ROUTE_PATH.POS} element={<POSPage />} />
 
           <Route path={ROUTE_PATH.REFUNDS} element={<RefundsPage />} />
 
@@ -105,7 +102,7 @@ function App() {
 
           <Route path={ROUTE_PATH.PROMOTIONS} element={<PromotionsPage />} />
 
-          <Route path={ROUTE_PATH.AUDIT_LOGS} element={<AuditLogsPage />} /> */}
+          <Route path={ROUTE_PATH.AUDIT_LOGS} element={<AuditLogsPage />} />
 
           <Route path={ROUTE_PATH.SETTINGS} element={<SettingsPage />} />
 
