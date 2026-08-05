@@ -5,14 +5,28 @@ import { Sidebar } from './Sidebar';
 import { TopNavbar } from './TopNavbar';
 
 const DRAWER_WIDTH = 260;
+const COLLAPSED_WIDTH = 72;
 
 export const MainLayout: React.FC = () => {
   // State สำหรับควบคุมการเปิด/ปิด Sidebar บนจอมือถือ
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
+    return localStorage.getItem('sidebar_collapsed') === 'true';
+  });
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
+
+  const handleToggleCollapse = () => {
+    setIsCollapsed(prev => {
+      const next = !prev;
+      localStorage.setItem('sidebar_collapsed', String(next));
+      return next;
+    });
+  };
+
+  const currentDrawerWidth = isCollapsed ? COLLAPSED_WIDTH : DRAWER_WIDTH;
 
   return (
     <Box sx={{ display: 'flex' }} className="min-h-screen bg-[#f7f7f9]">
@@ -21,14 +35,16 @@ export const MainLayout: React.FC = () => {
       {/* ส่วนแถบด้านบน */}
       <TopNavbar 
         handleDrawerToggle={handleDrawerToggle} 
-        drawerWidth={DRAWER_WIDTH} 
+        drawerWidth={currentDrawerWidth} 
       />
 
       {/* ส่วนเมนูด้านซ้าย */}
       <Sidebar 
         mobileOpen={mobileOpen} 
         handleDrawerToggle={handleDrawerToggle} 
-        drawerWidth={DRAWER_WIDTH} 
+        drawerWidth={currentDrawerWidth} 
+        isCollapsed={isCollapsed}
+        onToggleCollapse={handleToggleCollapse}
       />
 
       {/* พื้นที่เนื้อหาหลัก Main Content */}
@@ -36,7 +52,9 @@ export const MainLayout: React.FC = () => {
         component="main"
         sx={{ 
           flexGrow: 1, 
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` } 
+          width: { xs: '100%', lg: `calc(100% - ${currentDrawerWidth}px)` },
+          minWidth: 0,
+          transition: 'width 0.2s ease'
         }}
         className="flex flex-col"
       >
