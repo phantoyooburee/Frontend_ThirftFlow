@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Card, CardContent, Typography, CircularProgress, Link, Box, InputAdornment, IconButton } from '@mui/material';
+import { Card, CardContent, Typography, CircularProgress, Link, Box, InputAdornment, IconButton, Snackbar, Alert } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { CustomButton, CustomTextField } from '../components';
@@ -22,6 +22,7 @@ export const RegisterPage: React.FC = () => {
   const [showForm, setShowForm] = useState(false);
   const [emailDisabled, setEmailDisabled] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({ open: false, message: '', severity: 'error' });
 
   // Password Visibilities
   const [showPassword, setShowPassword] = useState(false);
@@ -173,7 +174,20 @@ export const RegisterPage: React.FC = () => {
       if (DEVELOPER_MODE) {
         setTimeout(() => navigate(ROUTE_PATH.LOGIN), 800);
       } else {
-        alert(serverMsg);
+        setSnackbar({ open: true, message: serverMsg, severity: 'error' });
+
+        // ── Highlight fields based on server error message ──
+        const msgLower = serverMsg.toLowerCase();
+        const isUsernameError = msgLower.includes('username');
+
+
+        if (isUsernameError) {
+          setErrors(prev => ({
+            ...prev,
+            ...(isUsernameError ? { username: serverMsg } : {})
+          }));
+        }
+
         setIsSubmitting(false);
       }
     }
@@ -200,7 +214,7 @@ export const RegisterPage: React.FC = () => {
         <CardContent className="p-8 sm:p-10">
 
           <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-primary text-secondary flex items-center justify-center rounded-2xl shadow-md font-bold text-3xl mb-4">TF</div>
+            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">Create an Account</Typography>
             <Typography variant="body2" className="text-slate-500 mt-1">
               Join ThriftFlow to manage your operations seamlessly
@@ -291,6 +305,16 @@ export const RegisterPage: React.FC = () => {
 
         </CardContent>
       </Card>
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Alert onClose={() => setSnackbar({ ...snackbar, open: false })} severity={snackbar.severity} variant="filled" sx={{ width: '100%', borderRadius: 2.5, boxShadow: 4, fontWeight: 'bold' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, Typography, InputAdornment, IconButton, Link } from '@mui/material';
+import { Card, CardContent, Typography, InputAdornment, IconButton, Link, Snackbar, Alert } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useAppDispatch } from '../store/hooks';
@@ -18,6 +18,7 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({ open: false, message: '', severity: 'error' });
 
   // States เก็บข้อผิดพลาดจาก Validatess
   const [loginIdError, setLoginIdError] = useState('');
@@ -117,11 +118,12 @@ export const LoginPage: React.FC = () => {
     } catch (error: any) {
       console.error('Login error:', error);
       const rawData = error.response?.data?.data;
-      const serverError = typeof rawData === 'string'
+      const serverErrorMsg = typeof rawData === 'string'
         ? rawData
         : rawData?.errorDesc || rawData?.errorDescription || error.response?.data?.message || 'Invalid username or password.';
-      setLoginIdError(serverError);
+      setLoginIdError(serverErrorMsg);
       setPasswordError('Please check your credentials.');
+      setSnackbar({ open: true, message: serverErrorMsg, severity: 'error' });
     } finally {
       setLoading(false);
     }
@@ -138,9 +140,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Header & Branding */}
           <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-primary text-secondary flex items-center justify-center rounded-2xl shadow-md font-bold text-3xl mb-4">
-              TF
-            </div>
+            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">
               Welcome to ThriftFlow
             </Typography>
@@ -212,8 +212,17 @@ export const LoginPage: React.FC = () => {
         </CardContent>
       </Card>
 
-
-
+      {/* Bottom-Right Snackbar */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+      >
+        <Alert onClose={() => setSnackbar({ ...snackbar, open: false })} severity={snackbar.severity} variant="filled" sx={{ width: '100%', borderRadius: 2.5, boxShadow: 4, fontWeight: 'bold' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 };
