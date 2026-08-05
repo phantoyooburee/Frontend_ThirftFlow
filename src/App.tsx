@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './layouts';
 import { ROUTE_PATH } from './constant';
-import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage } from './pages';
+import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage/*, InventoryPage, POSPage, RefundsPage, PromotionsPage, AuditLogsPage*/ } from './pages';
 import { useAppSelector, useAppDispatch } from './store/hooks';
 import { fetchUserProfile } from './store/slices/authSlice';
 import { CircularProgress, Box } from '@mui/material';
@@ -32,7 +32,7 @@ function App() {
   const { isAuthenticated, user, loading } = useAppSelector((state) => state.auth);
 
   React.useEffect(() => {
-    // ถ้าระบบบอกว่า "ล็อกอินอยู่" (มี Token) แต่ "ข้อมูล User หายไป" (เช่น พึ่งกด F5)
+    // ถ้าระบบบอกว่า "ล็อกอินอยู่" (มี Token) แต่ "ข้อมูล User หายไป"
     // ให้สั่งยิง API ไปดึงข้อมูล Profile ล่าสุดกลับมา
     if (isAuthenticated && !user) {
       dispatch(fetchUserProfile());
@@ -51,42 +51,41 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        
-        <Route 
-          path={ROUTE_PATH.LOGIN} 
+
+        <Route
+          path={ROUTE_PATH.LOGIN}
           element={
             <PublicOnlyRoute>
               <LoginPage />
             </PublicOnlyRoute>
-          } 
+          }
         />
-        <Route 
-          path={ROUTE_PATH.REGISTER} 
+        <Route
+          path={ROUTE_PATH.REGISTER}
           element={
             <PublicOnlyRoute>
               <RegisterPage />
             </PublicOnlyRoute>
-          } 
+          }
         />
-        <Route 
-          path={ROUTE_PATH.FORGOT_PASSWORD} 
+        <Route
+          path={ROUTE_PATH.FORGOT_PASSWORD}
           element={
             <PublicOnlyRoute>
               <ForgotPasswordPage />
             </PublicOnlyRoute>
-          } 
+          }
         />
-        <Route 
-          path={ROUTE_PATH.RESET_PASSWORD} 
+        <Route
+          path={ROUTE_PATH.RESET_PASSWORD}
           element={
             <PublicOnlyRoute>
               <ResetPasswordPage />
             </PublicOnlyRoute>
-          } 
+          }
         />
 
-        {/* หน้าที่ต้อง Login ก่อน (Protected Routes) จะถูกครอบด้วย MainLayout อีกที */}
-        <Route 
+        <Route
           element={
             <ProtectedRoute>
               <MainLayout />
@@ -95,27 +94,21 @@ function App() {
         >
           {/* เมื่อเข้ามาหน้าแรก / ให้ Redirect ไปที่ Dashboard ทันที */}
           <Route path={ROUTE_PATH.HOME} element={<Navigate to={ROUTE_PATH.DASHBOARD} replace />} />
-          
-          {/* หน้า Dashboard ที่เราทำ UI Showcase เอาไว้ */}
+
           <Route path={ROUTE_PATH.DASHBOARD} element={<Dashboard />} />
-          
-          {/* หน้าอื่นๆ Mockup */}
-          <Route path={ROUTE_PATH.POS} element={
-            <div className="p-8 text-slate-500 bg-white rounded-xl shadow-sm border border-slate-200">
-              <h2 className="text-xl font-bold text-slate-800 mb-2">POS Module</h2>
-              <p>หน้าระบบขายหน้าร้านกำลังอยู่ในระหว่างการพัฒนา...</p>
-            </div>
-          } />
-          
-          <Route path={ROUTE_PATH.INVENTORY} element={
-            <div className="p-8 text-slate-500 bg-white rounded-xl shadow-sm border border-slate-200">
-              <h2 className="text-xl font-bold text-slate-800 mb-2">Inventory Module</h2>
-              <p>หน้าระบบคลังสินค้ากำลังอยู่ในระหว่างการพัฒนา...</p>
-            </div>
-          } />
-          
+
+          {/*<Route path={ROUTE_PATH.POS} element={<POSPage />} />
+
+          <Route path={ROUTE_PATH.REFUNDS} element={<RefundsPage />} />
+
+          <Route path={ROUTE_PATH.INVENTORY} element={<InventoryPage />} />
+
+          <Route path={ROUTE_PATH.PROMOTIONS} element={<PromotionsPage />} />
+
+          <Route path={ROUTE_PATH.AUDIT_LOGS} element={<AuditLogsPage />} /> */}
+
           <Route path={ROUTE_PATH.SETTINGS} element={<SettingsPage />} />
-          
+
         </Route>
       </Routes>
     </BrowserRouter>
