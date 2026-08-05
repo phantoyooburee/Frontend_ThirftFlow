@@ -10,3 +10,64 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   }
 }
+
+/* Print Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-receipt-box, #printable-receipt-box *,
+  #printable-refund-box, #printable-refund-box *,
+  #printable-barcode-box, #printable-barcode-box *,
+  #printable-executive-report, #printable-executive-report *,
+  #printable-inventory-report, #printable-inventory-report *,
+  #printable-audit-report, #printable-audit-report * {
+    visibility: visible !important;
+  }
+
+  #printable-receipt-box, #printable-refund-box {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: white !important;
+  }
+
+  #printable-executive-report,
+  #printable-inventory-report,
+  #printable-audit-report {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: white !important;
+    color: black !important;
+  }
+
+  #printable-barcode-box {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 50mm !important;
+    height: 30mm !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: white !important;
+    color: black !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './layouts';
 import { ROUTE_PATH } from './constant';
-import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage } from './pages';
+import { Dashboard, LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, SettingsPage, InventoryPage, POSPage, RefundsPage, PromotionsPage, AuditLogsPage } from './pages';
 import { useAppSelector, useAppDispatch } from './store/hooks';
 import { fetchUserProfile } from './store/slices/authSlice';
 import { CircularProgress, Box } from '@mui/material';
@@ -99,20 +99,17 @@ function App() {
           {/* หน้า Dashboard ที่เราทำ UI Showcase เอาไว้ */}
           <Route path={ROUTE_PATH.DASHBOARD} element={<Dashboard />} />
           
-          {/* หน้าอื่นๆ Mockup */}
-          <Route path={ROUTE_PATH.POS} element={
-            <div className="p-8 text-slate-500 bg-white rounded-xl shadow-sm border border-slate-200">
-              <h2 className="text-xl font-bold text-slate-800 mb-2">POS Module</h2>
-              <p>หน้าระบบขายหน้าร้านกำลังอยู่ในระหว่างการพัฒนา...</p>
-            </div>
-          } />
+          {/* หน้า POS สำหรับขายหน้าร้าน */}
+          <Route path={ROUTE_PATH.POS} element={<POSPage />} />
+
+          {/* หน้า Orders & Refunds สำหรับจัดการประวัติการขายและรับคืนสินค้า */}
+          <Route path={ROUTE_PATH.REFUNDS} element={<RefundsPage />} />
           
-          <Route path={ROUTE_PATH.INVENTORY} element={
-            <div className="p-8 text-slate-500 bg-white rounded-xl shadow-sm border border-slate-200">
-              <h2 className="text-xl font-bold text-slate-800 mb-2">Inventory Module</h2>
-              <p>หน้าระบบคลังสินค้ากำลังอยู่ในระหว่างการพัฒนา...</p>
-            </div>
-          } />
+          <Route path={ROUTE_PATH.INVENTORY} element={<InventoryPage />} />
+          
+          <Route path={ROUTE_PATH.PROMOTIONS} element={<PromotionsPage />} />
+
+          <Route path={ROUTE_PATH.AUDIT_LOGS} element={<AuditLogsPage />} />
           
           <Route path={ROUTE_PATH.SETTINGS} element={<SettingsPage />} />
           
