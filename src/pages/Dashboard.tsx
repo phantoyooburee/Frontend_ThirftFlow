@@ -50,6 +50,9 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import AssignmentReturnIcon from '@mui/icons-material/AssignmentReturn';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import StorefrontIcon from '@mui/icons-material/Storefront';
+import PointOfSaleIcon from '@mui/icons-material/PointOfSale';
+import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 
 
 
@@ -67,6 +70,8 @@ import type {
   TopStaffDto,
   RecentTransactionDto,
   InventoryAlertDto,
+  BranchPerformanceDto,
+  ActiveShiftPerformanceDto,
 } from '../types/dashboard';
 import type { OrderSummaryDto } from '../types/salesHistory';
 
@@ -236,6 +241,8 @@ export const Dashboard = () => {
   const [inventoryAlerts, setInventoryAlerts] = useState<InventoryAlertDto[]>([]);
   const [refundCountToday, setRefundCountToday] = useState<number>(0);
   const [refundCountMonth, setRefundCountMonth] = useState<number>(0);
+  const [branchPerformance, setBranchPerformance] = useState<BranchPerformanceDto[]>([]);
+  const [activeShifts, setActiveShifts] = useState<ActiveShiftPerformanceDto[]>([]);
 
   // Loading states (per section)
   const [loadingSummary, setLoadingSummary] = useState(true);
@@ -249,6 +256,8 @@ export const Dashboard = () => {
   const [loadingRecent, setLoadingRecent] = useState(true);
   const [loadingRefunds, setLoadingRefunds] = useState(true);
   const [loadingAlerts, setLoadingAlerts] = useState(true);
+  const [loadingBranch, setLoadingBranch] = useState(true);
+  const [loadingShifts, setLoadingShifts] = useState(true);
 
   // Chart toggle
   const [chartRange, setChartRange] = useState<ChartRange>('7d');
@@ -411,6 +420,30 @@ export const Dashboard = () => {
     }
   }, [alertsLimit]);
 
+  const fetchBranchPerformance = useCallback(async () => {
+    setLoadingBranch(true);
+    try {
+      const res = await dashboardService.getBranchPerformance();
+      if (res.data) setBranchPerformance(Array.isArray(res.data) ? res.data : []);
+    } catch (e: any) {
+      console.error('Branch performance error:', e);
+    } finally {
+      setLoadingBranch(false);
+    }
+  }, []);
+
+  const fetchActiveShifts = useCallback(async () => {
+    setLoadingShifts(true);
+    try {
+      const res = await dashboardService.getActiveShifts();
+      if (res.data) setActiveShifts(Array.isArray(res.data) ? res.data : []);
+    } catch (e: any) {
+      console.error('Active shifts error:', e);
+    } finally {
+      setLoadingShifts(false);
+    }
+  }, []);
+
   const refreshAll = useCallback(() => {
     fetchSummary();
     fetchPendingSlips();
@@ -421,8 +454,10 @@ export const Dashboard = () => {
       fetchLots();
       fetchCategories();
       fetchRecentTransactions();
+      fetchBranchPerformance();
+      fetchActiveShifts();
     }
-  }, [fetchSummary, fetchPendingSlips, fetchRefundStats, fetchInventoryAlerts, fetchPerformers, fetchLots, fetchCategories, fetchRecentTransactions, canManageAll]);
+  }, [fetchSummary, fetchPendingSlips, fetchRefundStats, fetchInventoryAlerts, fetchPerformers, fetchLots, fetchCategories, fetchRecentTransactions, fetchBranchPerformance, fetchActiveShifts, canManageAll]);
 
 
   // ── Effects ──
@@ -803,6 +838,169 @@ export const Dashboard = () => {
             )}
           </Box>
         </Paper>
+        )}
+
+        {/* ══════ ROW 2.5: TODAY'S BRANCH SALES + LIVE SHIFTS (Owner/Manager Only) ══════ */}
+        {canManageAll && (
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2, mb: 3 }}>
+
+            {/* ── Today's Branch Sales ── */}
+            <Paper elevation={0} sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
+              <Box sx={{ px: { xs: 2.5, sm: 3 }, pt: 2.5, pb: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <SectionHeader icon={<StorefrontIcon />} title="Today's Branch Sales" subtitle="Real-time sales by branch" />
+                <IconButton size="small" onClick={fetchBranchPerformance} title="Refresh">
+                  <RefreshIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              {loadingBranch ? (
+                <Box sx={{ px: 3, pb: 3 }}><SectionSkeleton rows={3} height={52} /></Box>
+              ) : branchPerformance.length === 0 ? (
+                <Box sx={{ px: 3, pb: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <Avatar sx={{ bgcolor: '#f0fdf4', width: 40, height: 40 }}>
+                    <StorefrontIcon sx={{ color: '#16a34a', fontSize: 22 }} />
+                  </Avatar>
+                  <Typography variant="body2" color="text.secondary">No branch data available</Typography>
+                </Box>
+              ) : (
+                <Box sx={{ px: { xs: 2, sm: 2.5 }, pb: 2.5, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                  {branchPerformance.map((branch) => (
+                    <Box
+                      key={branch.branchId}
+                      sx={{
+                        p: 1.75,
+                        borderRadius: 2.5,
+                        bgcolor: '#f8fafc',
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        transition: 'all 0.2s',
+                        '&:hover': { bgcolor: '#f1f5f9', borderColor: '#114232' },
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                          <Avatar sx={{ bgcolor: '#dcfce7', width: 32, height: 32 }}>
+                            <StorefrontIcon sx={{ color: '#16a34a', fontSize: 16 }} />
+                          </Avatar>
+                          <Box>
+                            <Typography variant="body2" sx={{ fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+                              {branch.branchName}
+                            </Typography>
+                            <Typography variant="caption" color="text.disabled">
+                              {branch.todayOrders} orders today
+                            </Typography>
+                          </Box>
+                        </Box>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#114232' }}>
+                          ฿{(branch.todaySales || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}
+                        </Typography>
+                      </Box>
+                      <Box sx={{ display: 'flex', gap: 1 }}>
+                        <Chip
+                          label={`💵 ฿${(branch.cashSales || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 })}`}
+                          size="small"
+                          sx={{ fontWeight: 700, fontSize: '0.7rem', bgcolor: '#f0fdf4', color: '#16a34a', height: 22 }}
+                        />
+                        <Chip
+                          label={`📱 ฿${(branch.transferSales || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 })}`}
+                          size="small"
+                          sx={{ fontWeight: 700, fontSize: '0.7rem', bgcolor: '#eff6ff', color: '#2563eb', height: 22 }}
+                        />
+                      </Box>
+                    </Box>
+                  ))}
+                </Box>
+              )}
+            </Paper>
+
+            {/* ── Live Shifts ── */}
+            <Paper elevation={0} sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}>
+              <Box sx={{ px: { xs: 2.5, sm: 3 }, pt: 2.5, pb: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <SectionHeader icon={<PointOfSaleIcon />} title="Live Shifts" subtitle="Currently open POS sessions" />
+                <IconButton size="small" onClick={fetchActiveShifts} title="Refresh">
+                  <RefreshIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              {loadingShifts ? (
+                <Box sx={{ px: 3, pb: 3 }}><SectionSkeleton rows={3} height={52} /></Box>
+              ) : activeShifts.length === 0 ? (
+                <Box sx={{ px: 3, pb: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <Avatar sx={{ bgcolor: '#fef9c3', width: 40, height: 40 }}>
+                    <PointOfSaleIcon sx={{ color: '#ca8a04', fontSize: 22 }} />
+                  </Avatar>
+                  <Box>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>No active shifts</Typography>
+                    <Typography variant="caption" color="text.secondary">All POS sessions are currently closed</Typography>
+                  </Box>
+                </Box>
+              ) : (
+                <Box sx={{ px: { xs: 2, sm: 2.5 }, pb: 2.5, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                  {activeShifts.map((shift) => (
+                    <Box
+                      key={shift.shiftId}
+                      sx={{
+                        p: 1.75,
+                        borderRadius: 2.5,
+                        bgcolor: '#fffbeb',
+                        border: '1px solid',
+                        borderColor: '#fef08a',
+                        transition: 'all 0.2s',
+                        '&:hover': { bgcolor: '#fef9c3', borderColor: '#ca8a04' },
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                          <Avatar sx={{ bgcolor: '#fde68a', width: 32, height: 32 }}>
+                            <PersonIcon sx={{ color: '#92400e', fontSize: 16 }} />
+                          </Avatar>
+                          <Box>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                              <FiberManualRecordIcon sx={{ fontSize: 8, color: '#22c55e', animation: 'pulse 2s infinite', '@keyframes pulse': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.4 } } }} />
+                              <Typography variant="body2" sx={{ fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+                                {shift.employeeName}
+                              </Typography>
+                            </Box>
+                            <Typography variant="caption" color="text.disabled">
+                              {shift.branchName} · #{shift.shiftNumber}
+                            </Typography>
+                          </Box>
+                        </Box>
+                        <Chip
+                          label="OPEN"
+                          size="small"
+                          sx={{ fontWeight: 800, fontSize: '0.65rem', bgcolor: '#dcfce7', color: '#15803d', height: 20 }}
+                        />
+                      </Box>
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                        <Tooltip title="Sales in this shift">
+                          <Chip
+                            label={`💰 ฿${(shift.currentShiftSales || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 })}`}
+                            size="small"
+                            sx={{ fontWeight: 700, fontSize: '0.7rem', bgcolor: '#f0fdf4', color: '#16a34a', height: 22 }}
+                          />
+                        </Tooltip>
+                        <Tooltip title="Expected cash in drawer (Starting Cash + Cash Sales)">
+                          <Chip
+                            label={`🗄️ ฿${(shift.expectedDrawerCash || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 })}`}
+                            size="small"
+                            sx={{ fontWeight: 700, fontSize: '0.7rem', bgcolor: '#eff6ff', color: '#2563eb', height: 22 }}
+                          />
+                        </Tooltip>
+                        <Tooltip title="Shift opened at">
+                          <Chip
+                            icon={<AccessTimeIcon sx={{ fontSize: '12px !important' }} />}
+                            label={new Date(shift.openedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}
+                            size="small"
+                            sx={{ fontWeight: 700, fontSize: '0.7rem', bgcolor: '#f8fafc', color: '#64748b', height: 22 }}
+                          />
+                        </Tooltip>
+                      </Box>
+                    </Box>
+                  ))}
+                </Box>
+              )}
+            </Paper>
+
+          </Box>
         )}
 
         {/* ══════ ROW 3, 4, 5: TOP PERFORMERS, LOT YIELD TRACKING, RECENT TRANSACTIONS (Owner/Manager Only) ══════ */}
