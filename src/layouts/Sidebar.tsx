@@ -13,7 +13,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { ROUTE_PATH } from '../constant/const';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { logout } from '../store/slices/authSlice';
-
+import tfBrowserLogo from '../assets/TFBrownser.png';
 export interface SidebarProps {
   mobileOpen: boolean;
   handleDrawerToggle: () => void;
@@ -48,7 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, handleDrawerToggle
           <>
             <div className="flex items-center gap-2.5 px-1 truncate">
               <img
-                src="/src/assets/TFBrownser.png"
+                src={tfBrowserLogo}
                 alt="ThriftFlow Logo"
                 className="w-8 h-8 object-contain rounded-lg shrink-0 shadow-sm"
               />
@@ -74,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, handleDrawerToggle
             title="Expand Sidebar"
           >
             <img
-              src="/src/assets/TFBrownser.png"
+              src={tfBrowserLogo}
               alt="ThriftFlow Logo"
               className="w-8 h-8 object-contain rounded-lg shadow-sm hover:scale-105 transition-transform"
             />

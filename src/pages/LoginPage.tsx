@@ -9,7 +9,7 @@ import { CustomButton, CustomTextField } from '../components';
 import { ROUTE_PATH, API_PATH } from '../constant';
 import api from '../services/api';
 import type { LoginRequest, AuthResponse, ResultListReply } from '../types/auth';
-
+import tfLogo from '../assets/TF.png';
 export const LoginPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -140,7 +140,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Header & Branding */}
           <div className="flex flex-col items-center mb-8">
-            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
+            <img src={tfLogo} alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">
               Welcome to ThriftFlow
             </Typography>
