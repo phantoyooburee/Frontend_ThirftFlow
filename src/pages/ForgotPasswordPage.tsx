@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import tfLogo from '../assets/TF.png';
 import { useNavigate } from 'react-router-dom';
 import {
   Card,
@@ -77,7 +78,7 @@ export const ForgotPasswordPage: React.FC = () => {
 
           {/* Header */}
           <div className="flex flex-col items-center mb-8">
-            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
+            <img src={tfLogo} alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">
               Forgot Password
             </Typography>

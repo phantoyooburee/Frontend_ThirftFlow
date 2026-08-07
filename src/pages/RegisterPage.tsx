@@ -7,7 +7,7 @@ import { CustomButton, CustomTextField } from '../components';
 import { ROUTE_PATH, API_PATH } from '../constant';
 import api from '../services/api';
 import type { RegisterRequest, ResultListReply } from '../types/auth';
-
+import tfLogo from '../assets/TF.png';
 // DEVELOPER MODE: เปลี่ยนเป็น false เพื่อเชื่อมระบบจริง 
 
 const DEVELOPER_MODE = false;
@@ -214,7 +214,7 @@ export const RegisterPage: React.FC = () => {
         <CardContent className="p-8 sm:p-10">
 
           <div className="flex flex-col items-center mb-8">
-            <img src="/src/assets/TF.png" alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
+            <img src={tfLogo} alt="ThriftFlow Logo" className="w-32 h-32 object-contain rounded-2xl " />
             <Typography variant="h5" className="font-extrabold text-slate-800 tracking-tight">Create an Account</Typography>
             <Typography variant="body2" className="text-slate-500 mt-1">
               Join ThriftFlow to manage your operations seamlessly
