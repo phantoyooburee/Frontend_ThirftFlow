@@ -6,6 +6,7 @@ Repository นี้เป็นส่วนของ **Frontend (Client-Side)**
 
 **Backend repository:** [Backend_ThriftFlowSystem](https://github.com/phantoyooburee/Backend_ThriftFlowSystem.git)
 
+**Live Demo:** [https://thriftflow.vercel.app](https://thriftflow.vercel.app)
 ---
 
 ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
